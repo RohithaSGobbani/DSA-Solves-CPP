@@ -3,28 +3,20 @@ using namespace std;
 
 class Solution {
 public:
-    //Brute
     bool lemonadeChange(vector<int>& bills) {
         int n = bills.size();
-        int fives = 0, tens = 0, twens = 0;
-        int amt = 0;
-        // sort(bills.begin(),bills.end());
+        int fives = 0, tens = 0;
+
         for(int i = 0; i < n; i++){
             if(bills[i] == 5){
-                amt += 5;
                 fives++;
             }else if(bills[i] == 10){
-                amt += bills[i];
                 tens++;
-                int ret = 5;
                 if(fives) {
                     fives--;
                 }                    
                 else return false;
             }else{
-                amt += 20;
-                twens++;
-                int ret = 15;
                 if(fives && tens) {
                     fives--;
                     tens--;
